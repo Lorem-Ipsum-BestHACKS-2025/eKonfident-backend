@@ -13,3 +13,57 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+enum ActivityCategory {
+  CRIME
+  INFO
+  EMERGENCY
+  TRAFFIC
+  OTHER
+}
+
+enum Risk {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum AlertStatus {
+  ACTIVE
+  RESOLVED
+  PENDING
+  CLOSED
+}
+
+model Report {
+  id        Int              @id @default(autoincrement())
+  email     String           @db.VarChar(200)
+  title     String           @db.VarChar(255)
+  nickname  String?          @db.VarChar(100)
+  firstName String           @db.VarChar(100)
+  lastName  String           @db.VarChar(100)
+  city      String?          @db.VarChar(100)
+  address   String?          @db.VarChar(255)
+  latitude  Decimal          @db.Decimal()
+  longitude Decimal          @db.Decimal()
+  date      DateTime
+  category  ActivityCategory
+  note      String?          @db.Text
+  createdAt DateTime         @default(now()) @db.Timestamptz
+  upvotes   Int              @default(0)
+  downvotes Int              @default(0)
+  comments  Comment[]
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  firstName String   @db.VarChar(100)
+  lastName  String   @db.VarChar(100)
+  nickname  String?  @db.VarChar(100)
+  content   String   @db.Text
+  createdAt DateTime @default(now()) @db.Timestamptz
+  email     String   @db.VarChar(200)
+
+  reportId Int
+  report   Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
+}
