@@ -1,8 +1,7 @@
 import { Type } from "class-transformer";
 import { IsBoolean, IsDate, IsEmail, IsEnum, IsNotEmpty, IsOptional, IsPositive, IsString, ValidateIf } from "class-validator";
-import { KonfidentCategory, NieKonfidentCategory } from "generated/prisma";
-import { Decimal } from "generated/prisma/runtime/library";
-
+import { Decimal } from "../../../generated/prisma/runtime/library";
+import { KonfidentCategory, NieKonfidentCategory } from "../../../generated/prisma";
 export class CreateReportDto {
     @IsEmail()
     email: string;

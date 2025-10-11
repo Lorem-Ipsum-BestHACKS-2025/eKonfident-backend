@@ -1,6 +1,5 @@
-import { PrismaClient } from '../../generated/prisma';
-
 import { Injectable, OnModuleDestroy, OnModuleInit } from '@nestjs/common';
+import { PrismaClient } from '../../generated/prisma';
 
 import type { DatabaseStatsDto } from './dto/database-stats.dto';
 
