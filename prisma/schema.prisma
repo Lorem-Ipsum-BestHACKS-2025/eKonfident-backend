@@ -15,31 +15,21 @@ datasource db {
 }
 
 enum KonfidentCategory {
-  CRIME
-  INFO
-  EMERGENCY
-  TRAFFIC
-  OTHER
   PARKING_VIOLATION
+  HOMELESS
+  ROBBERY
+  AGRESSIVE_PERSON
+  VANDALISM
 }
 
 enum NieKonfidentCategory {
-  PATROL
-  POLICE
+  POLICE_PATROL
+  UNDERCOVER_COPS
+  SPEED_CAMERA
+  ROADBLOCK
+  PARKING_ENFORCEMENT
 }
 
-enum Risk {
-  LOW
-  MEDIUM
-  HIGH
-}
-
-enum AlertStatus {
-  ACTIVE
-  RESOLVED
-  PENDING
-  CLOSED
-}
 
 model Report {
   id        Int              @id @default(autoincrement())
