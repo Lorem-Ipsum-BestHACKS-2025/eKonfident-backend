@@ -14,12 +14,18 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum ActivityCategory {
+enum KonfidentCategory {
   CRIME
   INFO
   EMERGENCY
   TRAFFIC
   OTHER
+  PARKING_VIOLATION
+}
+
+enum NieKonfidentCategory {
+  PATROL
+  POLICE
 }
 
 enum Risk {
@@ -38,16 +44,19 @@ enum AlertStatus {
 model Report {
   id        Int              @id @default(autoincrement())
   email     String           @db.VarChar(200)
-  title     String           @db.VarChar(255)
+  title     String?           @db.VarChar(255)
+  konfident Boolean          @db.Boolean            // true == konfident, false == niekonfident
   nickname  String?          @db.VarChar(100)
   firstName String           @db.VarChar(100)
   lastName  String           @db.VarChar(100)
   city      String?          @db.VarChar(100)
-  address   String?          @db.VarChar(255)
+  street    String?          @db.VarChar(100)
+  postalCode String?         @db.VarChar(100)
   latitude  Decimal          @db.Decimal()
   longitude Decimal          @db.Decimal()
   date      DateTime
-  category  ActivityCategory
+  konfidentCategory  KonfidentCategory?
+  nieKonfidentCategory NieKonfidentCategory?
   note      String?          @db.Text
   createdAt DateTime         @default(now()) @db.Timestamptz
   upvotes   Int              @default(0)
