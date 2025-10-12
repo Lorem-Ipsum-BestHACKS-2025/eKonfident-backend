@@ -17,9 +17,25 @@ export class AiController {
   @Get('analyze')
   @HttpCode(HttpStatus.OK)
   async analyze(
-    @Query('reportId') @Optional() reportId?: number,
-    @Query('konfident') @Optional() konfident?: boolean
+    @Query('konfident') @Optional() konfident?: boolean,
+    @Query('city') @Optional() city?: string
   ): Promise<AnalysisDto> {
-    return this.aiService.analyze(reportId, konfident);
+    return this.aiService.analyze(konfident, city);
+  }
+
+  @Get('analyze-by-city')
+  @HttpCode(HttpStatus.OK)
+  async analyzeByCity(
+    @Query('konfident') @Optional() konfident?: boolean
+  ): Promise<Record<string, AnalysisDto>> {
+    return this.aiService.analyzeAllCities(konfident);
+  }
+
+  @Get('summary')
+  @HttpCode(HttpStatus.OK)
+  async getSummary(
+    @Query('konfident') @Optional() konfident?: boolean
+  ): Promise<{ summary: string; totalReports: number; timestamp: Date }> {
+    return this.aiService.generateSummary(konfident);
   }
 }
