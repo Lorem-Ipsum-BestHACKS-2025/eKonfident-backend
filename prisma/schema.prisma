@@ -1,0 +1,66 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum KonfidentCategory {
+  PARKING_VIOLATION
+  HOMELESS
+  ROBBERY
+  AGRESSIVE_PERSON
+  VANDALISM
+}
+
+enum NieKonfidentCategory {
+  POLICE_PATROL
+  UNDERCOVER_COPS
+  SPEED_CAMERA
+  ROADBLOCK
+  PARKING_ENFORCEMENT
+}
+
+model Report {
+  id                   Int                   @id @default(autoincrement())
+  email                String                @db.VarChar(200)
+  title                String?               @db.VarChar(255)
+  konfident            Boolean               @db.Boolean
+  nickname             String?               @db.VarChar(100)
+  firstName            String                @db.VarChar(100)
+  lastName             String                @db.VarChar(100)
+  city                 String?               @db.VarChar(100)
+  street               String?               @db.VarChar(100)
+  postalCode           String?               @db.VarChar(100)
+  latitude             Decimal               @db.Decimal()
+  longitude            Decimal               @db.Decimal()
+  date                 DateTime
+  konfidentCategory    KonfidentCategory?
+  nieKonfidentCategory NieKonfidentCategory?
+  note                 String?               @db.Text
+  createdAt            DateTime              @default(now()) @db.Timestamptz
+  upvotes              Int                   @default(0)
+  downvotes            Int                   @default(0)
+  comments             Comment[]
+}
+
+model Comment {
+  id        Int      @id @default(autoincrement())
+  firstName String   @db.VarChar(100)
+  lastName  String   @db.VarChar(100)
+  nickname  String?  @db.VarChar(100)
+  content   String   @db.Text
+  createdAt DateTime @default(now()) @db.Timestamptz
+  email     String   @db.VarChar(200)
+
+  reportId Int
+  report   Report @relation(fields: [reportId], references: [id], onDelete: Cascade)
+}
