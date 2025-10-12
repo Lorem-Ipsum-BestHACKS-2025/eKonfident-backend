@@ -1,4 +1,4 @@
-import { Prisma } from "generated/prisma";
+import { Prisma } from "@prisma/client";
 import { firstValueFrom } from "rxjs";
 import { DatabaseService } from "src/database/database.service";
 
